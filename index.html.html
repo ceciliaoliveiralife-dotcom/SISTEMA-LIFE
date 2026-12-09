@@ -1,0 +1,772 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Portal da Liga de Educação Financeira</title>
+<meta name="claude:search" content="Portal interno de uma liga acadêmica de educação financeira. Membros entram com login, veem eventos, inscrevem-se, acompanham presença, projetos por diretoria, mensalidades e caixa, certificados em PNG e artigos. Tem as diretorias Presidência, Gente, Financeiro, Marketing, Pesquisa, Extensão, Ensino e Secretaria Geral. Visual em azul e laranja discreto. Parecido com um sistema de gestão de associação estudantil.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: faixa azul fixa no topo com marca laranja, abas de módulos abaixo, conteúdo em cartões sobre fundo azulado claro. */
+:root{
+  --bg:#f4f7fb; --surface:#ffffff; --fg:#14233a; --muted:#566880; --line:#d9e2ee;
+  --primary:#1d4f91; --link:#1d4f91; --blue-soft:#e5eefa; --blue-ink:#163d70;
+  --orange:#d8731f; --orange-soft:#fdeedd; --orange-ink:#8f4309;
+  --ok:#1f7a4d; --ok-soft:#e0f2e9; --bad:#b3261e; --bad-soft:#fbe6e4;
+  --font-head:'Space Grotesk','Segoe UI',system-ui,sans-serif;
+  --font-body:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1726; --surface:#16233a; --fg:#e8eef8; --muted:#9db0c9; --line:#28385a;
+    --primary:#2b5a9b; --link:#8db6ef; --blue-soft:#1d3355; --blue-ink:#bcd5f7;
+    --orange:#f0963f; --orange-soft:#3a2716; --orange-ink:#f5b872;
+    --ok:#6fd0a0; --ok-soft:#173a2b; --bad:#f09089; --bad-soft:#40201e;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1726; --surface:#16233a; --fg:#e8eef8; --muted:#9db0c9; --line:#28385a;
+  --primary:#2b5a9b; --link:#8db6ef; --blue-soft:#1d3355; --blue-ink:#bcd5f7;
+  --orange:#f0963f; --orange-soft:#3a2716; --orange-ink:#f5b872;
+  --ok:#6fd0a0; --ok-soft:#173a2b; --bad:#f09089; --bad-soft:#40201e;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--font-body);margin:0}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;text-wrap:balance;margin:0;font-weight:600}
+h1{font-size:1.7rem} h2{font-size:1.15rem} h3{font-size:1rem}
+p{margin:0}
+a{color:var(--link)}
+.muted{color:var(--muted)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:var(--primary);color:#fff;border-bottom:3px solid var(--orange);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px}
+.top-in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand div{display:flex;flex-direction:column;line-height:1.2}
+.brand strong{font-family:var(--font-head);font-size:1.1rem}
+.brand span{font-size:.8rem;opacity:.85}
+.brand .mark{width:14px;height:14px;background:var(--orange);border-radius:3px;transform:rotate(45deg);flex:none}
+.who{display:flex;flex-direction:column;text-align:right;line-height:1.25;min-width:0}
+.who-name{font-weight:600}
+.who-role{font-size:.8rem;opacity:.85}
+.tabs{background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;min-width:0}
+.tabs a{padding:12px 14px;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;font-weight:500}
+.tabs a:hover{color:var(--fg)}
+.tabs a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--orange)}
+.main{padding-block:24px 56px;display:flex;flex-direction:column;gap:20px}
+.page-head{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;justify-content:space-between}
+.page-head .sub{color:var(--muted);margin-top:4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card > h2{margin-bottom:12px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.list li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:baseline}
+.list li:last-child{border-bottom:0;padding-bottom:0}
+.list li:first-child{padding-top:0}
+.list small,.small{font-size:.82rem;color:var(--muted)}
+.empty{color:var(--muted);padding:6px 0}
+.btn{font:inherit;font-weight:600;font-size:.9rem;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.btn:hover{border-color:var(--primary)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.small{padding:4px 10px;font-size:.82rem}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.icon-btn{font:inherit;font-size:1.4rem;line-height:1;width:36px;height:36px;border:0;background:transparent;color:var(--muted);cursor:pointer;border-radius:8px}
+.icon-btn:hover{background:var(--blue-soft)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.75rem;font-weight:600;background:var(--blue-soft);color:var(--blue-ink);white-space:nowrap}
+.pill.orange{background:var(--orange-soft);color:var(--orange-ink)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.mute{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+select,input,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+textarea{width:100%;resize:vertical}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.dir-card{text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.dir-card:hover{border-color:var(--primary)}
+.dir-card[aria-pressed="true"]{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
+.dir-card h3{display:flex;justify-content:space-between;gap:8px}
+.dir-card p{color:var(--muted);font-size:.85rem}
+.kanban{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:start}
+.col{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.col h3{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.event h3{font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:.85rem}
+.tabsel{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tabsel button{font:inherit;font-weight:500;border:0;background:var(--surface);color:var(--muted);padding:7px 14px;cursor:pointer}
+.tabsel button[aria-pressed="true"]{background:var(--blue-soft);color:var(--blue-ink);font-weight:600}
+.fig{display:flex;flex-wrap:wrap;gap:20px 36px}
+.fig div{display:flex;flex-direction:column}
+.fig b{font-family:var(--font-head);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.fig span{color:var(--muted);font-size:.82rem}
+.bad-t{color:var(--bad)} .ok-t{color:var(--ok)}
+.notice{background:var(--orange-soft);color:var(--orange-ink);border-radius:10px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.gate{max-width:560px;margin:32px auto;display:flex;flex-direction:column;gap:14px}
+.pick{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pick .btn{width:100%;text-align:left}
+.prose p+p{margin-top:12px}
+.prose{max-width:68ch}
+.overlay{position:fixed;inset:0;background:rgba(8,16,32,.55);display:grid;place-items:start center;padding:calc(24px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));overflow:auto;z-index:50}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:12px;width:100%;max-width:520px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.modal.wide{max-width:640px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 14px 14px 20px;border-bottom:1px solid var(--line)}
+.modal-body{padding:18px 20px 20px}
+.form{display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-weight:600;font-size:.85rem}
+.field input,.field select{width:100%}
+.hint{font-size:.8rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.checks{list-style:none;margin:12px 0;padding:0;max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.checks li{border-bottom:1px solid var(--line)}
+.checks li:last-child{border-bottom:0}
+.checks label{display:flex;gap:10px;align-items:center;padding:9px 12px;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--primary)}
+.toast-wrap{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;pointer-events:none;z-index:60;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.toast{background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem;max-width:520px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.who{max-width:100%}
+.loading{padding:48px 0;text-align:center;color:var(--muted)}
+</style>
+
+<div id="app"><div class="top"><div class="wrap top-in"><div class="brand"><span class="mark" aria-hidden="true"></span><div><strong>Portal da Liga</strong><span>Educação Financeira</span></div></div></div></div><div class="wrap loading">Carregando o portal…</div></div>
+<div class="toast-wrap" aria-live="polite"><div id="toast" class="toast"></div></div>
+
+<script>
+const DIRS=[
+ {id:'presidencia',nome:'Presidência',desc:'Coordena a liga, representa a diretoria e acompanha as metas de todas as áreas.'},
+ {id:'gente',nome:'Gente',desc:'Cuida da entrada, do acompanhamento e do bem-estar dos membros.'},
+ {id:'financeiro',nome:'Financeiro',desc:'Controla mensalidades, caixa e prestação de contas.'},
+ {id:'marketing',nome:'Marketing',desc:'Comunica a liga nas redes e divulga eventos e conteúdos.'},
+ {id:'pesquisa',nome:'Pesquisa',desc:'Produz estudos e artigos sobre finanças e educação financeira.'},
+ {id:'extensao',nome:'Extensão',desc:'Leva a educação financeira para fora da universidade, em ações com a comunidade.'},
+ {id:'ensino',nome:'Ensino',desc:'Organiza cursos, trilhas e aulas para os membros.'},
+ {id:'secretaria',nome:'Secretaria Geral',desc:'Mantém atas, registros, presenças e documentos da liga.'}
+];
+const CARGOS={presidente:'Presidente',diretor:'Diretor(a)',membro:'Membro'};
+const CARGO_RANK={presidente:0,diretor:1,membro:2};
+// Diretorias com direito de gerir cada módulo (diretores dessas áreas e a Presidência).
+const PERMS={members:['presidencia','gente','secretaria'],events:['presidencia','secretaria','ensino','extensao'],certs:['presidencia','secretaria','ensino'],finance:['presidencia','financeiro'],articles:['presidencia','pesquisa','marketing']};
+const ROUTES=[['inicio','Início'],['membros','Membros'],['diretorias','Diretorias'],['eventos','Eventos'],['projetos','Projetos'],['financeiro','Financeiro'],['certificados','Certificados'],['artigos','Artigos']];
+const STATUS=[['planejado','Planejado'],['andamento','Em andamento'],['concluido','Concluído']];
+const COLS=['members','events','inscricoes','presencas','projetos','mensalidades','caixa','certificados','artigos','links','config'];
+
+const S={}; COLS.forEach(c=>S[c]=[]);
+const R={db:null,user:null,dl:null,uid:null,isOwner:false,isEditor:false,myName:'',loaded:{},errors:{},names:{},slow:false};
+const F={dir:'',evTab:'prox',projDir:'',mes:'',dirSel:'presidencia',open:null,certTab:'meus'};
+
+const $=(s,r=document)=>r.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const ymNow=()=>today().slice(0,7);
+F.mes=ymNow();
+const fmtDate=s=>s?String(s).split('-').reverse().join('/'):'';
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const fmtYM=ym=>{const [y,m]=ym.split('-');return `${MESES[+m-1]}/${y}`};
+const brl=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n||0);
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const dirName=id=>(DIRS.find(d=>d.id===id)||{}).nome||'—';
+const dirIdx=id=>{const i=DIRS.findIndex(d=>d.id===id);return i<0?99:i};
+const sortMembers=a=>[...a].sort((x,y)=>dirIdx(x.diretoria)-dirIdx(y.diretoria)||(CARGO_RANK[x.cargo]??2)-(CARGO_RANK[y.cargo]??2)||(x.nome||'').localeCompare(y.nome||'','pt-BR'));
+const memberName=id=>(S.members.find(m=>m.id===id)||{}).nome||'Ex-membro';
+const byData=(a,b)=>(a.data||'').localeCompare(b.data||'');
+const roleLabel=m=>`${CARGOS[m.cargo]||'Membro'} · ${dirName(m.diretoria)}`;
+const cfgMensalidade=()=>Number((S.config.find(c=>c.id==='geral')||{}).mensalidade)||0;
+function monthsBack(n){const out=[];let [y,m]=ymNow().split('-').map(Number);for(let i=0;i<n;i++){out.push(`${y}-${pad(m)}`);m--;if(m===0){m=12;y--;}}return out}
+
+function h(tag,props,...kids){
+  const el=document.createElement(tag);
+  if(props)for(const [k,v] of Object.entries(props)){
+    if(v==null||v===false)continue;
+    if(k==='class')el.className=v;
+    else if(k.startsWith('on'))el.addEventListener(k.slice(2),v);
+    else if(v===true)el.setAttribute(k,'');
+    else el.setAttribute(k,v);
+  }
+  for(const kid of kids.flat(Infinity)){
+    if(kid==null||kid===false)continue;
+    el.append(kid.nodeType?kid:document.createTextNode(String(kid)));
+  }
+  return el;
+}
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),5500)}
+async function guard(fn){
+  try{await fn();return true}
+  catch(e){
+    const c=e&&e.code;
+    toast(c==='invalid_argument'?'Você não tem permissão para salvar isso. Peça ao responsável pelo portal para liberar o acesso de Editor.':c==='quota_exceeded'?'O limite de armazenamento do portal foi atingido.':'Não foi possível salvar agora. Tente de novo.');
+    return false;
+  }
+}
+function twoStep(label,armedLabel,action,cls='btn'){
+  const b=h('button',{type:'button',class:cls},label);
+  b.addEventListener('click',()=>{
+    if(!b.dataset.armed){b.dataset.armed='1';b.textContent=armedLabel;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=label}},4000);return}
+    action();
+  });
+  return b;
+}
+const col=c=>R.db.collection(c);
+const newId=c=>R.db.collection(c).doc().id;
+
+/* ---------- permissões ---------- */
+function me(){
+  const link=S.links.find(l=>l.id===R.uid);
+  const m=link&&S.members.find(x=>x.id===link.memberId);
+  if(m)return m;
+  if(R.isOwner)return {id:'__owner',nome:R.myName||'Administrador',diretoria:'presidencia',cargo:'presidente',owner:true};
+  return null;
+}
+function canManage(mod,dirId){
+  const m=me();if(!m)return false;
+  if(R.isOwner||m.cargo==='presidente')return true;
+  if(m.cargo!=='diretor')return false;
+  if(mod==='projects')return m.diretoria===dirId;
+  return (PERMS[mod]||[]).includes(m.diretoria);
+}
+
+/* ---------- modais ---------- */
+let modalEl=null,modalRefresh=null,lastFocus=null;
+function closeModal(){
+  if(!modalEl)return;
+  modalEl.remove();modalEl=null;modalRefresh=null;
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function openModal(title,bodyFn,opts={}){
+  closeModal();lastFocus=document.activeElement;
+  const body=h('div',{class:'modal-body'});
+  const box=h('div',{class:'modal'+(opts.wide?' wide':''),role:'dialog','aria-modal':'true','aria-labelledby':'modal-title'},
+    h('div',{class:'modal-head'},h('h2',{id:'modal-title'},title),h('button',{class:'icon-btn','aria-label':'Fechar',onclick:closeModal},'×')),body);
+  modalEl=h('div',{class:'overlay',onmousedown:e=>{if(e.target===modalEl)closeModal()}},box);
+  document.body.append(modalEl);
+  const fill=()=>body.replaceChildren(bodyFn());
+  fill();modalRefresh=opts.live?fill:null;
+  const first=box.querySelector('input:not([type=checkbox]),select,textarea');if(first)first.focus();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function openForm({title,fields,init={},submit='Salvar',onSubmit,onDelete,intro}){
+  openModal(title,()=>{
+    const inputs={};
+    const btn=h('button',{type:'submit',class:'btn primary'},submit);
+    const form=h('form',{class:'form',onsubmit:async e=>{
+      e.preventDefault();
+      const v={};
+      for(const f of fields){
+        let x=inputs[f.k].value;
+        if(f.type==='number')x=x===''?null:Number(x);else x=x.trim();
+        v[f.k]=x;
+      }
+      btn.disabled=true;const ok=await onSubmit(v);btn.disabled=false;
+      if(ok!==false)closeModal();
+    }});
+    if(intro)form.append(h('p',{class:'muted'},intro));
+    for(const f of fields){
+      const val=init[f.k]??f.def??'';
+      const id='f_'+f.k;
+      let ctl;
+      if(f.type==='select')ctl=h('select',{id,required:f.req},f.options.map(o=>h('option',{value:o[0],selected:String(o[0])===String(val)},o[1])));
+      else if(f.type==='textarea')ctl=h('textarea',{id,rows:f.rows||4,required:f.req,placeholder:f.ph},val);
+      else ctl=h('input',{id,type:f.type||'text',value:val,required:f.req,placeholder:f.ph,min:f.min,step:f.step});
+      inputs[f.k]=ctl;
+      form.append(h('div',{class:'field'},h('label',{for:id},f.label),ctl,f.hint&&h('p',{class:'hint'},f.hint)));
+    }
+    const actions=h('div',{class:'actions'},btn,h('button',{type:'button',class:'btn',onclick:closeModal},'Cancelar'));
+    if(onDelete)actions.append(twoStep('Excluir','Confirmar exclusão',async()=>{const ok=await onDelete();if(ok!==false)closeModal()},'btn danger'));
+    form.append(actions);
+    return form;
+  });
+}
+
+/* ---------- componentes ---------- */
+const pageHead=(title,sub,...tools)=>h('div',{class:'page-head'},h('div',null,h('h1',null,title),sub&&h('p',{class:'sub'},sub)),h('div',{class:'tools'},tools));
+const selectEl=(options,value,onchange,label)=>h('select',{'aria-label':label,onchange:e=>onchange(e.target.value)},options.map(o=>h('option',{value:o[0],selected:o[0]===value},o[1])));
+const dirOpts=(all)=>[...(all?[['','Todas as diretorias']]:[]),...DIRS.map(d=>[d.id,d.nome])];
+const emptyCard=(t,sub)=>h('div',{class:'card'},h('p',null,t),sub&&h('p',{class:'muted',style:'margin-top:6px'},sub));
+
+/* ---------- Início ---------- */
+function viewInicio(m){
+  const first=(m.nome||'').split(' ')[0];
+  const prox=S.events.filter(e=>(e.data||'')>=today()).sort(byData).slice(0,4);
+  const projs=S.projetos.filter(p=>p.diretoria===m.diretoria&&p.status!=='concluido').slice(0,5);
+  const arts=[...S.artigos].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).slice(0,3);
+  const pres=S.presencas.filter(p=>p.memberId===m.id).length;
+  const certs=S.certificados.filter(c=>c.memberId===m.id).length;
+  const valor=cfgMensalidade();
+  const pago=(S.mensalidades.find(x=>x.id===`${m.id}_${ymNow()}`)||{}).pago;
+  const nots=[];
+  if(!S.members.length&&canManage('members'))nots.push(h('div',{class:'notice'},h('span',null,'O portal ainda não tem membros. Cadastre a equipe para liberar o acesso de todos.'),h('a',{class:'btn',href:'#membros'},'Cadastrar membros')));
+  if(m.owner&&S.members.length)nots.push(h('div',{class:'notice'},h('span',null,'Seu acesso ainda não está ligado a um cadastro de membro.'),h('button',{class:'btn',onclick:openLinkModal},'Vincular meu cadastro')));
+  return h('div',{class:'stack',style:'gap:20px'},
+    pageHead(`Olá, ${first}`,roleLabel(m)),
+    nots,
+    h('div',{class:'grid'},
+      h('div',{class:'card'},h('h2',null,'Próximos eventos'),
+        prox.length?h('ul',{class:'list'},prox.map(e=>{
+          const insc=S.inscricoes.some(i=>i.id===`${e.id}_${m.id}`);
+          return h('li',null,h('span',null,h('b',null,e.titulo),h('br'),h('small',null,`${fmtDate(e.data)}${e.hora?' às '+e.hora:''} · ${e.tipo||'Evento'}`)),insc?h('span',{class:'pill ok'},'Inscrito'):h('span',{class:'pill mute'},'Aberto'));
+        })):h('p',{class:'empty'},'Nenhum evento marcado.'),
+        h('p',{style:'margin-top:12px'},h('a',{href:'#eventos'},'Ver todos os eventos'))),
+      h('div',{class:'card'},h('h2',null,'Minha situação'),
+        h('ul',{class:'list'},
+          h('li',null,h('span',null,`Mensalidade de ${fmtYM(ymNow())}`),valor>0?(pago?h('span',{class:'pill ok'},'Paga'):h('span',{class:'pill orange'},`Pendente · ${brl(valor)}`)):h('span',{class:'pill mute'},'Valor não definido')),
+          h('li',null,h('span',null,'Presenças registradas'),h('b',null,pres)),
+          h('li',null,h('span',null,'Certificados emitidos'),h('b',null,certs))),
+        h('p',{style:'margin-top:12px'},h('a',{href:'#certificados'},'Meus certificados'))),
+      h('div',{class:'card'},h('h2',null,`Projetos de ${dirName(m.diretoria)}`),
+        projs.length?h('ul',{class:'list'},projs.map(p=>h('li',null,h('span',null,p.nome),h('span',{class:'pill'},(STATUS.find(s=>s[0]===p.status)||['','Planejado'])[1])))):h('p',{class:'empty'},'Nenhum projeto em aberto nesta diretoria.'),
+        h('p',{style:'margin-top:12px'},h('a',{href:'#projetos'},'Ver projetos'))),
+      h('div',{class:'card'},h('h2',null,'Artigos recentes'),
+        arts.length?h('ul',{class:'list'},arts.map(a=>h('li',null,h('span',null,a.titulo),h('small',null,fmtDate(a.data))))):h('p',{class:'empty'},'Nenhum artigo publicado ainda.'),
+        h('p',{style:'margin-top:12px'},h('a',{href:'#artigos'},'Ler artigos')))));
+}
+
+/* ---------- Membros ---------- */
+function memberForm(mb){
+  openForm({
+    title:mb?'Editar membro':'Novo membro',init:mb?{...mb,ativo:mb.ativo===false?'0':'1'}:{entrada:today(),cargo:'membro',diretoria:'presidencia',ativo:'1'},
+    fields:[
+      {k:'nome',label:'Nome completo',req:true},
+      {k:'diretoria',label:'Diretoria',type:'select',options:dirOpts()},
+      {k:'cargo',label:'Cargo',type:'select',options:Object.entries(CARGOS)},
+      {k:'curso',label:'Curso e semestre',ph:'Ex.: Economia, 5º semestre'},
+      {k:'entrada',label:'Entrada na liga',type:'date'},
+      {k:'ativo',label:'Situação',type:'select',options:[['1','Ativo'],['0','Desligado']]}],
+    onSubmit:v=>{const id=mb?mb.id:newId('members');return guard(()=>col('members').doc(id).set({nome:v.nome,diretoria:v.diretoria,cargo:v.cargo,curso:v.curso,entrada:v.entrada,ativo:v.ativo==='1'}))},
+    onDelete:mb?async()=>{
+      const ok=await guard(()=>col('members').doc(mb.id).delete());
+      if(ok)for(const l of S.links.filter(l=>l.memberId===mb.id)){try{await col('links').doc(l.id).delete()}catch(e){}}
+      return ok;
+    }:null});
+}
+function bulkForm(){
+  openForm({
+    title:'Adicionar vários membros',submit:'Importar',
+    intro:'Um membro por linha, no formato: Nome; Diretoria; Cargo. O cargo pode ficar em branco (vira Membro).',
+    fields:[{k:'texto',label:'Lista de membros',type:'textarea',rows:9,req:true,ph:'Maria Souza; Presidência; Presidente\nJoão Lima; Financeiro; Diretor\nAna Reis; Marketing'}],
+    onSubmit:async v=>{
+      const bad=[],rows=[];
+      for(const raw of v.texto.split('\n')){
+        const line=raw.trim();if(!line)continue;
+        const [nome,dir,cargo]=line.split(/[;\t]/).map(s=>(s||'').trim());
+        const d=DIRS.find(x=>x.id===norm(dir)||norm(x.nome)===norm(dir)||(norm(dir).length>2&&norm(x.nome).startsWith(norm(dir))));
+        if(!nome||!d){bad.push(line);continue}
+        const c=norm(cargo);
+        rows.push({nome,diretoria:d.id,cargo:c.startsWith('presid')?'presidente':c.startsWith('diretor')?'diretor':'membro'});
+      }
+      if(bad.length){toast(`Diretoria não reconhecida em: ${bad.slice(0,3).join(' | ')}${bad.length>3?' …':''}`);return false}
+      for(const r of rows){const ok=await guard(()=>col('members').doc(newId('members')).set({...r,curso:'',entrada:today(),ativo:true}));if(!ok)return false}
+      toast(`${rows.length} membro(s) cadastrado(s).`);return true;
+    }});
+}
+function pickLinkList(){
+  const taken=new Set(S.links.map(l=>l.memberId));
+  const free=sortMembers(S.members.filter(x=>x.ativo!==false&&!taken.has(x.id)));
+  if(!free.length)return h('p',{class:'empty'},'Nenhum nome disponível. Peça para a diretoria Gente cadastrar você.');
+  return h('ul',{class:'pick'},free.map(x=>h('li',null,twoStep(`${x.nome} · ${dirName(x.diretoria)}`,`Confirmar: sou ${x.nome}`,()=>vincular(x)))));
+}
+async function vincular(x){
+  if(!R.uid){toast('Não consegui identificar sua conta.');return}
+  const ok=await guard(()=>R.db.doc('links/'+R.uid).set({memberId:x.id,em:today()}));
+  if(ok){closeModal();toast(`Acesso vinculado a ${x.nome}.`)}
+}
+function openLinkModal(){openModal('Vincular meu cadastro',()=>h('div',{class:'stack'},h('p',{class:'muted'},'Escolha seu nome na lista.'),pickLinkList()))}
+
+function viewMembros(){
+  const mgr=canManage('members');
+  const list=sortMembers(S.members.filter(x=>!F.dir||x.diretoria===F.dir));
+  const linkOf=id=>S.links.find(l=>l.memberId===id);
+  const rows=list.map(x=>{
+    const l=linkOf(x.id);
+    return h('tr',null,
+      h('td',null,h('b',null,x.nome),x.ativo===false&&h('span',{class:'pill mute',style:'margin-left:8px'},'Desligado')),
+      h('td',null,dirName(x.diretoria)),
+      h('td',null,CARGOS[x.cargo]||'Membro'),
+      h('td',null,x.curso||'—'),
+      h('td',null,l?h('span',{class:'pill ok'},'Vinculado'):h('span',{class:'pill orange'},'Pendente'),l&&R.names[l.id]&&h('div',{class:'small'},R.names[l.id])),
+      h('td',null,h('div',{class:'tools'},
+        mgr&&h('button',{class:'btn small',onclick:()=>memberForm(x)},'Editar'),
+        l&&R.isEditor&&twoStep('Desvincular','Confirmar',()=>guard(()=>col('links').doc(l.id).delete()),'btn small'))));
+  });
+  return h('div',{class:'stack',style:'gap:20px'},
+    pageHead('Membros',`${S.members.filter(x=>x.ativo!==false).length} ativos em ${DIRS.length} diretorias`,
+      selectEl(dirOpts(true),F.dir,v=>{F.dir=v;render()},'Filtrar por diretoria'),
+      mgr&&h('button',{class:'btn',onclick:bulkForm},'Adicionar vários'),
+      mgr&&h('button',{class:'btn primary',onclick:()=>memberForm(null)},'Novo membro')),
+    S.members.length?h('div',{class:'card'},h('div',{class:'tbl-wrap'},h('table',null,
+      h('thead',null,h('tr',null,['Nome','Diretoria','Cargo','Curso','Acesso',''].map(t=>h('th',null,t)))),
+      h('tbody',null,rows)))):emptyCard('Nenhum membro cadastrado.',mgr?'Use “Adicionar vários” para colar a lista dos 21 membros de uma vez.':'A diretoria Gente fará o cadastro.'),
+    h('p',{class:'small'},'Cada pessoa vincula a própria conta ao seu nome no primeiro acesso. A coluna Acesso mostra com qual conta cada nome foi vinculado, para conferência.'));
+}
+
+/* ---------- Diretorias ---------- */
+function viewDiretorias(){
+  const sel=DIRS.find(d=>d.id===F.dirSel)||DIRS[0];
+  const mem=sortMembers(S.members.filter(x=>x.diretoria===sel.id&&x.ativo!==false));
+  const projs=S.projetos.filter(p=>p.diretoria===sel.id);
+  const evs=S.events.filter(e=>e.diretoria===sel.id).sort(byData).reverse().slice(0,5);
+  return h('div',{class:'stack',style:'gap:20px'},
+    pageHead('Diretorias','Selecione uma diretoria para ver equipe, projetos e eventos.'),
+    h('div',{class:'grid'},DIRS.map(d=>{
+      const n=S.members.filter(x=>x.diretoria===d.id&&x.ativo!==false).length;
+      const dir=S.members.find(x=>x.diretoria===d.id&&x.cargo==='diretor'&&x.ativo!==false)||S.members.find(x=>x.diretoria===d.id&&x.cargo==='presidente');
+      return h('button',{class:'dir-card','aria-pressed':String(d.id===sel.id),onclick:()=>{F.dirSel=d.id;render()}},
+        h('h3',null,d.nome,h('span',{class:'pill'},`${n} membro${n===1?'':'s'}`)),h('p',null,d.desc),dir&&h('p',{class:'small'},`${CARGOS[dir.cargo]}: ${dir.nome}`));
+    })),
+    h('div',{class:'grid'},
+      h('div',{class:'card'},h('h2',null,`Equipe de ${sel.nome}`),mem.length?h('ul',{class:'list'},mem.map(x=>h('li',null,x.nome,h('small',null,CARGOS[x.cargo])))):h('p',{class:'empty'},'Ninguém cadastrado nesta diretoria.')),
+      h('div',{class:'card'},h('h2',null,'Projetos'),projs.length?h('ul',{class:'list'},projs.map(p=>h('li',null,p.nome,h('span',{class:'pill'},(STATUS.find(s=>s[0]===p.status)||['','Planejado'])[1])))):h('p',{class:'empty'},'Nenhum projeto registrado.')),
+      h('div',{class:'card'},h('h2',null,'Eventos organizados'),evs.length?h('ul',{class:'list'},evs.map(e=>h('li',null,e.titulo,h('small',null,fmtDate(e.data))))):h('p',{class:'empty'},'Nenhum evento desta diretoria.'))));
+}
+
+/* ---------- Eventos ---------- */
+function eventForm(ev){
+  openForm({
+    title:ev?'Editar evento':'Novo evento',init:ev||{tipo:'Palestra',data:today(),diretoria:me()?.diretoria||'ensino'},
+    fields:[
+      {k:'titulo',label:'Título',req:true},
+      {k:'tipo',label:'Tipo',type:'select',options:['Palestra','Curso','Oficina','Reunião','Outro'].map(x=>[x,x])},
+      {k:'data',label:'Data',type:'date',req:true},
+      {k:'hora',label:'Horário',type:'time'},
+      {k:'local',label:'Local ou link',ph:'Sala, endereço ou link da chamada'},
+      {k:'diretoria',label:'Diretoria organizadora',type:'select',options:dirOpts()},
+      {k:'vagas',label:'Vagas',type:'number',min:1,hint:'Deixe em branco para não limitar.'},
+      {k:'horas',label:'Carga horária (horas)',type:'number',min:0,step:0.5,hint:'Aparece no certificado.'},
+      {k:'descricao',label:'Descrição',type:'textarea'}],
+    onSubmit:v=>{const id=ev?ev.id:newId('events');return guard(()=>col('events').doc(id).set(v))},
+    onDelete:ev?async()=>{
+      const ok=await guard(()=>col('events').doc(ev.id).delete());
+      if(ok){for(const c of ['inscricoes','presencas'])for(const d of S[c].filter(d=>d.eventId===ev.id)){try{await col(c).doc(d.id).delete()}catch(e){}}}
+      return ok;
+    }:null});
+}
+async function toggleInscricao(ev,m){
+  const id=`${ev.id}_${m.id}`;const ja=S.inscricoes.some(i=>i.id===id);
+  await guard(()=>ja?col('inscricoes').doc(id).delete():col('inscricoes').doc(id).set({eventId:ev.id,memberId:m.id,em:today()}));
+}
+function openPresenca(ev){
+  openModal(`Presença · ${ev.titulo}`,()=>{
+    const ativos=sortMembers(S.members.filter(x=>x.ativo!==false));
+    const pres=new Set(S.presencas.filter(p=>p.eventId===ev.id).map(p=>p.memberId));
+    const insc=new Set(S.inscricoes.filter(p=>p.eventId===ev.id).map(p=>p.memberId));
+    return h('div',null,
+      h('p',{class:'muted'},`${pres.size} de ${ativos.length} presentes · ${insc.size} inscritos · ${fmtDate(ev.data)}`),
+      ativos.length?h('ul',{class:'checks'},ativos.map(x=>h('li',null,h('label',null,
+        h('input',{type:'checkbox',checked:pres.has(x.id),onchange:e=>marcarPresenca(ev,x,e.target.checked,e.target)}),
+        h('span',null,x.nome),insc.has(x.id)&&h('span',{class:'pill'},'inscrito'))))):h('p',{class:'empty'},'Cadastre membros para registrar presença.'),
+      canManage('certs')&&h('div',{class:'actions'},h('button',{class:'btn primary',onclick:()=>emitirCerts(ev)},'Emitir certificados para os presentes')));
+  },{wide:true,live:true});
+}
+async function marcarPresenca(ev,mb,on,input){
+  input.disabled=true;const id=`${ev.id}_${mb.id}`;
+  await guard(()=>on?col('presencas').doc(id).set({eventId:ev.id,memberId:mb.id,em:today()}):col('presencas').doc(id).delete());
+  input.disabled=false;
+}
+const codigo=()=>`CERT-${today().slice(0,4)}-${Math.random().toString(36).slice(2,8).toUpperCase()}`;
+async function emitirCerts(ev){
+  const have=new Set(S.certificados.filter(c=>c.eventId===ev.id).map(c=>c.memberId));
+  const novos=S.presencas.filter(p=>p.eventId===ev.id&&!have.has(p.memberId));
+  if(!novos.length){toast('Todos os presentes já têm certificado.');return}
+  let n=0;
+  for(const p of novos){
+    const ok=await guard(()=>col('certificados').doc(`${ev.id}_${p.memberId}`).set({memberId:p.memberId,eventId:ev.id,titulo:ev.titulo,horas:ev.horas||0,data:ev.data,codigo:codigo()}));
+    if(!ok)break;n++;
+  }
+  if(n)toast(`${n} certificado(s) emitido(s).`);
+}
+function viewEventos(m){
+  const mgr=canManage('events');
+  const prox=F.evTab==='prox';
+  const list=S.events.filter(e=>prox?(e.data||'')>=today():(e.data||'')<today()).sort((a,b)=>prox?byData(a,b):byData(b,a));
+  const cards=list.map(ev=>{
+    const insc=S.inscricoes.filter(i=>i.eventId===ev.id);
+    const pres=S.presencas.filter(p=>p.eventId===ev.id);
+    const eu=insc.some(i=>i.memberId===m.id);
+    const cheio=ev.vagas&&insc.length>=ev.vagas&&!eu;
+    const euPres=pres.some(p=>p.memberId===m.id);
+    return h('div',{class:'card event stack'},
+      h('div',{class:'row'},h('h3',null,ev.titulo),h('span',{class:'pill orange'},ev.tipo||'Evento')),
+      h('div',{class:'meta'},h('span',null,`${fmtDate(ev.data)}${ev.hora?' às '+ev.hora:''}`),ev.local&&h('span',null,ev.local),h('span',null,dirName(ev.diretoria)),ev.horas?h('span',null,`${ev.horas} h`):null),
+      ev.descricao&&h('p',null,ev.descricao),
+      h('div',{class:'row'},
+        h('span',{class:'small'},ev.vagas?`${insc.length} de ${ev.vagas} vagas ocupadas`:`${insc.length} inscrito${insc.length===1?'':'s'}`,!prox?` · ${pres.length} presente${pres.length===1?'':'s'}`:''),
+        h('div',{class:'tools'},
+          prox&&m.id!=='__owner'?(cheio?h('span',{class:'pill mute'},'Esgotado'):h('button',{class:eu?'btn':'btn primary',onclick:()=>toggleInscricao(ev,m)},eu?'Cancelar inscrição':'Inscrever-me')):null,
+          !prox&&(euPres?h('span',{class:'pill ok'},'Você esteve presente'):eu?h('span',{class:'pill mute'},'Inscrito, sem presença'):null),
+          mgr&&h('button',{class:'btn',onclick:()=>openPresenca(ev)},'Presença'),
+          mgr&&h('button',{class:'btn',onclick:()=>eventForm(ev)},'Editar'))));
+  });
+  return h('div',{class:'stack',style:'gap:20px'},
+    pageHead('Eventos','Palestras, cursos, oficinas e reuniões da liga.',
+      h('div',{class:'tabsel',role:'group','aria-label':'Período'},h('button',{'aria-pressed':String(prox),onclick:()=>{F.evTab='prox';render()}},'Próximos'),h('button',{'aria-pressed':String(!prox),onclick:()=>{F.evTab='ant';render()}},'Anteriores')),
+      mgr&&h('button',{class:'btn primary',onclick:()=>eventForm(null)},'Novo evento')),
+    cards.length?h('div',{class:'grid'},cards):emptyCard(prox?'Nenhum evento marcado.':'Nenhum evento anterior.',mgr&&prox?'Crie o primeiro evento para abrir inscrições.':null));
+}
+
+/* ---------- Projetos ---------- */
+function projectForm(p){
+  const m=me();
+  const dirs=canManage('projects',p?p.diretoria:null)||R.isOwner||m.cargo==='presidente'?dirOpts():[[m.diretoria,dirName(m.diretoria)]];
+  openForm({
+    title:p?'Editar projeto':'Novo projeto',init:p||{diretoria:m.diretoria,status:'planejado'},
+    fields:[
+      {k:'nome',label:'Nome do projeto',req:true},
+      {k:'diretoria',label:'Diretoria',type:'select',options:p&&!canManage('projects',p.diretoria)?dirOpts():dirs},
+      {k:'responsavel',label:'Responsável',type:'select',options:[['','Sem responsável'],...sortMembers(S.members.filter(x=>x.ativo!==false)).map(x=>[x.id,x.nome])]},
+      {k:'status',label:'Situação',type:'select',options:STATUS},
+      {k:'prazo',label:'Prazo',type:'date'},
+      {k:'descricao',label:'Descrição',type:'textarea'}],
+    onSubmit:v=>{const id=p?p.id:newId('projetos');return guard(()=>col('projetos').doc(id).set(v))},
+    onDelete:p&&(canManage('projects',p.diretoria))?()=>guard(()=>col('projetos').doc(p.id).delete()):null});
+}
+function viewProjetos(m){
+  const list=S.projetos.filter(p=>!F.projDir||p.diretoria===F.projDir);
+  const colsEl=STATUS.map(([k,label])=>{
+    const items=list.filter(p=>(p.status||'planejado')===k).sort((a,b)=>(a.prazo||'9999').localeCompare(b.prazo||'9999'));
+    return h('div',{class:'col'},h('h3',null,label,h('span',null,items.length)),
+      items.length?items.map(p=>{
+        const edit=canManage('projects',p.diretoria)||p.responsavel===m.id;
+        const late=p.prazo&&p.prazo<today()&&k!=='concluido';
+        return h('div',{class:'item'},
+          h('b',null,p.nome),
+          h('div',{class:'meta'},h('span',null,dirName(p.diretoria)),p.responsavel&&h('span',null,memberName(p.responsavel))),
+          p.descricao&&h('p',{class:'small'},p.descricao),
+          h('div',{class:'row'},p.prazo?h('span',{class:'pill'+(late?' orange':' mute')},`${late?'Atrasado · ':'Prazo '}${fmtDate(p.prazo)}`):h('span'),edit&&h('button',{class:'btn small',onclick:()=>projectForm(p)},'Editar')));
+      }):h('p',{class:'small'},'Nada aqui.'));
+  });
+  return h('div',{class:'stack',style:'gap:20px'},
+    pageHead('Projetos','Acompanhamento por diretoria.',
+      selectEl(dirOpts(true),F.projDir,v=>{F.projDir=v;render()},'Filtrar por diretoria'),
+      h('button',{class:'btn primary',onclick:()=>projectForm(null)},'Novo projeto')),
+    S.projetos.length?h('div',{class:'kanban'},colsEl):emptyCard('Nenhum projeto registrado.','Qualquer membro pode criar projetos da sua própria diretoria.'));
+}
+
+/* ---------- Financeiro ---------- */
+function viewFinanceiro(m){
+  const mgr=canManage('finance');
+  const valor=cfgMensalidade();
+  if(!mgr){
+    const desde=(m.entrada||'').slice(0,7);
+    const meses=monthsBack(6).filter(ym=>!desde||ym>=desde);
+    return h('div',{class:'stack',style:'gap:20px'},
+      pageHead('Financeiro','Suas mensalidades dos últimos meses.'),
+      h('div',{class:'card'},valor>0?h('ul',{class:'list'},meses.map(ym=>{
+        const pg=(S.mensalidades.find(x=>x.id===`${m.id}_${ym}`)||{}).pago;
+        return h('li',null,fmtYM(ym),pg?h('span',{class:'pill ok'},'Paga'):h('span',{class:'pill orange'},`Pendente · ${brl(valor)}`));
+      })):h('p',{class:'empty'},'O valor da mensalidade ainda não foi definido pelo Financeiro.')),
+      h('p',{class:'small'},'O controle de caixa é visto apenas pela diretoria Financeira e pela Presidência.'));
+  }
+  const ativos=sortMembers(S.members.filter(x=>x.ativo!==false));
+  const mesPag=new Map(S.mensalidades.filter(x=>x.mes===F.mes&&x.pago).map(x=>[x.memberId,x]));
+  const arrecMes=[...mesPag.values()].reduce((s,x)=>s+(Number(x.valor)||0),0);
+  const recebidas=S.mensalidades.filter(x=>x.pago).reduce((s,x)=>s+(Number(x.valor)||0),0);
+  const ent=S.caixa.filter(x=>x.tipo==='entrada').reduce((s,x)=>s+(Number(x.valor)||0),0);
+  const sai=S.caixa.filter(x=>x.tipo==='saida').reduce((s,x)=>s+(Number(x.valor)||0),0);
+  const saldo=recebidas+ent-sai;
+  const lanc=[...S.caixa].sort((a,b)=>byData(b,a));
+  return h('div',{class:'stack',style:'gap:20px'},
+    pageHead('Financeiro','Mensalidades e caixa da liga.',h('button',{class:'btn',onclick:()=>cfgForm(valor)},`Mensalidade: ${valor>0?brl(valor):'definir valor'}`)),
+    h('div',{class:'card'},h('div',{class:'fig'},
+      h('div',null,h('b',{class:saldo<0?'bad-t':''},brl(saldo)),h('span',null,'Saldo do caixa')),
+      h('div',null,h('b',null,brl(recebidas)),h('span',null,'Mensalidades recebidas')),
+      h('div',null,h('b',null,brl(ent)),h('span',null,'Outras entradas')),
+      h('div',null,h('b',null,brl(sai)),h('span',null,'Saídas'))),
+      h('p',{class:'small',style:'margin-top:10px'},'Saldo = mensalidades recebidas + outras entradas − saídas.')),
+    h('div',{class:'card'},
+      h('div',{class:'row',style:'margin-bottom:12px'},h('h2',null,'Mensalidades'),
+        h('div',{class:'tools'},h('label',{class:'small',for:'mes'},'Mês'),h('input',{id:'mes',type:'month',value:F.mes,onchange:e=>{F.mes=e.target.value||ymNow();render()}}))),
+      h('p',{class:'small',style:'margin-bottom:10px'},`${mesPag.size} de ${ativos.length} pagas em ${fmtYM(F.mes)} · ${brl(arrecMes)} arrecadados`),
+      ativos.length?h('div',{class:'tbl-wrap'},h('table',null,h('thead',null,h('tr',null,['Membro','Diretoria','Situação',''].map(t=>h('th',null,t)))),
+        h('tbody',null,ativos.map(x=>{
+          const pg=mesPag.get(x.id);
+          return h('tr',null,h('td',null,x.nome),h('td',null,dirName(x.diretoria)),h('td',null,pg?h('span',{class:'pill ok'},`Paga ${brl(pg.valor)}`):h('span',{class:'pill orange'},'Pendente')),
+            h('td',null,h('button',{class:'btn small',onclick:()=>marcarPago(x,!pg,valor)},pg?'Desfazer':'Marcar como paga')));
+        })))):h('p',{class:'empty'},'Cadastre membros para controlar mensalidades.')),
+    h('div',{class:'card'},
+      h('div',{class:'row',style:'margin-bottom:12px'},h('h2',null,'Lançamentos do caixa'),h('button',{class:'btn primary',onclick:()=>caixaForm(null)},'Novo lançamento')),
+      lanc.length?h('div',{class:'tbl-wrap'},h('table',null,h('thead',null,h('tr',null,['Data','Descrição','Categoria',h('span',null,'Valor'),''].map((t,i)=>h('th',{class:i===3?'num':''},t)))),
+        h('tbody',null,lanc.map(x=>h('tr',null,h('td',null,fmtDate(x.data)),h('td',null,x.descricao),h('td',null,x.categoria||'—'),
+          h('td',{class:'num'},h('span',{class:x.tipo==='saida'?'bad-t':'ok-t'},`${x.tipo==='saida'?'−':'+'} ${brl(x.valor)}`)),
+          h('td',null,h('button',{class:'btn small',onclick:()=>caixaForm(x)},'Editar'))))))):h('p',{class:'empty'},'Nenhum lançamento ainda. Mensalidades pagas entram no saldo automaticamente.')));
+}
+function cfgForm(valor){
+  openForm({title:'Valor da mensalidade',init:{mensalidade:valor||''},
+    fields:[{k:'mensalidade',label:'Valor mensal (R$)',type:'number',min:0,step:0.01,req:true}],
+    onSubmit:v=>guard(()=>col('config').doc('geral').set({mensalidade:v.mensalidade}))});
+}
+async function marcarPago(x,pago,valor){
+  if(pago&&!(valor>0)){toast('Defina primeiro o valor da mensalidade.');return}
+  const id=`${x.id}_${F.mes}`;
+  await guard(()=>pago?col('mensalidades').doc(id).set({memberId:x.id,mes:F.mes,valor,pago:true,pagoEm:today()}):col('mensalidades').doc(id).delete());
+}
+function caixaForm(x){
+  openForm({title:x?'Editar lançamento':'Novo lançamento',init:x||{tipo:'entrada',data:today()},
+    fields:[
+      {k:'tipo',label:'Tipo',type:'select',options:[['entrada','Entrada'],['saida','Saída']]},
+      {k:'descricao',label:'Descrição',req:true},
+      {k:'valor',label:'Valor (R$)',type:'number',min:0,step:0.01,req:true},
+      {k:'data',label:'Data',type:'date',req:true},
+      {k:'categoria',label:'Categoria',ph:'Ex.: Evento, Material, Patrocínio'}],
+    onSubmit:v=>{const id=x?x.id:newId('caixa');return guard(()=>col('caixa').doc(id).set(v))},
+    onDelete:x?()=>guard(()=>col('caixa').doc(x.id).delete()):null});
+}
+
+/* ---------- Certificados ---------- */
+async function certBlob(c,nome){
+  try{await document.fonts.load('700 40px "Space Grotesk"')}catch(e){}
+  const W=1754,H=1240,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const x=cv.getContext('2d'),FF='"Space Grotesk","Segoe UI",Arial,sans-serif';
+  x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+  x.strokeStyle='#1d4f91';x.lineWidth=14;x.strokeRect(40,40,W-80,H-80);
+  x.strokeStyle='#d8731f';x.lineWidth=3;x.strokeRect(68,68,W-136,H-136);
+  x.textAlign='center';x.fillStyle='#1d4f91';x.font=`600 34px ${FF}`;
+  if('letterSpacing' in x)x.letterSpacing='6px';
+  x.fillText('LIGA DE EDUCAÇÃO FINANCEIRA',W/2,200);
+  if('letterSpacing' in x)x.letterSpacing='0px';
+  x.fillStyle='#d8731f';x.fillRect(W/2-60,238,120,5);
+  x.fillStyle='#14233a';x.font=`700 100px ${FF}`;x.fillText('CERTIFICADO',W/2,400);
+  x.fillStyle='#566880';x.font=`400 36px ${FF}`;x.fillText('Certificamos que',W/2,520);
+  let fs=84;x.fillStyle='#1d4f91';
+  do{x.font=`700 ${fs}px ${FF}`;fs-=4}while(x.measureText(nome).width>W-340&&fs>32);
+  x.fillText(nome,W/2,640);
+  x.fillStyle='#d8731f';x.fillRect(W/2-300,676,600,3);
+  x.fillStyle='#14233a';x.font=`400 40px ${FF}`;
+  const horas=Number(c.horas)>0?`, com carga horária de ${c.horas} hora${Number(c.horas)===1?'':'s'}`:'';
+  const texto=`participou de “${c.titulo}”, realizado em ${fmtDate(c.data)}${horas}.`;
+  const words=texto.split(' ');let line='',y=770;
+  for(const w of words){const t=line?line+' '+w:w;if(x.measureText(t).width>W-380&&line){x.fillText(line,W/2,y);y+=58;line=w}else line=t}
+  x.fillText(line,W/2,y);
+  x.fillStyle='#566880';x.font=`400 28px ${FF}`;
+  x.fillText('Presidência da Liga',W/2,H-220);
+  x.fillRect(W/2-220,H-250,440,2);
+  x.font=`400 24px ${FF}`;x.fillText(`Código ${c.codigo||''}`,W/2,H-130);
+  return new Promise(r=>cv.toBlob(r,'image/png'));
+}
+async function baixarCert(c){
+  if(!R.dl){toast('O download não está disponível nesta tela. Abra o portal no navegador.');return}
+  const blob=await certBlob(c,memberName(c.memberId));
+  const nome=`Certificado ${c.titulo||''}`.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'Certificado';
+  try{await R.dl.save({filename:`${nome}.png`,data:blob})}
+  catch(e){if(!e||e.code!=='declined')toast('Não foi possível baixar agora. Tente abrir o portal no navegador.')}
+}
+function certRow(c,withName){
+  return h('li',null,h('span',null,h('b',null,c.titulo),h('br'),h('small',null,`${withName?memberName(c.memberId)+' · ':''}${fmtDate(c.data)}${Number(c.horas)>0?' · '+c.horas+' h':''} · ${c.codigo||''}`)),
+    h('button',{class:'btn small',onclick:()=>baixarCert(c)},'Baixar PNG'));
+}
+function viewCertificados(m){
+  const mgr=canManage('certs');
+  const meus=S.certificados.filter(c=>c.memberId===m.id).sort((a,b)=>byData(b,a));
+  const todos=[...S.certificados].sort((a,b)=>byData(b,a));
+  return h('div',{class:'stack',style:'gap:20px'},
+    pageHead('Certificados','Emitidos a partir da lista de presença de cada evento.'),
+    h('div',{class:'card'},h('h2',null,'Meus certificados'),meus.length?h('ul',{class:'list'},meus.map(c=>certRow(c,false))):h('p',{class:'empty'},'Você ainda não tem certificados. Eles aparecem depois que sua presença é registrada em um evento.')),
+    mgr&&h('div',{class:'card'},h('h2',null,'Emitidos pela liga'),todos.length?h('ul',{class:'list'},todos.map(c=>certRow(c,true))):h('p',{class:'empty'},'Nenhum certificado emitido. Em Eventos, abra “Presença” de um evento e emita para os presentes.')));
+}
+
+/* ---------- Artigos ---------- */
+function articleForm(a){
+  const m=me();
+  openForm({title:a?'Editar artigo':'Novo artigo',init:a||{diretoria:m.diretoria,data:today()},
+    fields:[
+      {k:'titulo',label:'Título',req:true},
+      {k:'diretoria',label:'Diretoria',type:'select',options:dirOpts()},
+      {k:'data',label:'Data de publicação',type:'date'},
+      {k:'resumo',label:'Resumo',type:'textarea',rows:2,hint:'Aparece na lista de artigos.'},
+      {k:'corpo',label:'Texto',type:'textarea',rows:10,hint:'Separe os parágrafos com uma linha em branco.',req:true}],
+    onSubmit:v=>{const id=a?a.id:newId('artigos');return guard(()=>col('artigos').doc(id).set({...v,autorId:a?a.autorId:m.id}))},
+    onDelete:a?()=>guard(()=>col('artigos').doc(a.id).delete()):null});
+}
+function viewArtigos(m){
+  const mgr=canManage('articles');
+  const list=[...S.artigos].sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+  return h('div',{class:'stack',style:'gap:20px'},
+    pageHead('Artigos','Conteúdo produzido pela liga.',mgr&&h('button',{class:'btn primary',onclick:()=>articleForm(null)},'Novo artigo')),
+    list.length?h('div',{class:'stack'},list.map(a=>{
+      const open=F.open===a.id;
+      return h('article',{class:'card stack'},
+        h('div',{class:'row'},h('h3',null,a.titulo),h('span',{class:'pill'},dirName(a.diretoria))),
+        h('p',{class:'small'},`${a.autorId?memberName(a.autorId)+' · ':''}${fmtDate(a.data)}`),
+        a.resumo&&h('p',null,a.resumo),
+        open&&h('div',{class:'prose'},(a.corpo||'').split(/\n{2,}/).map(p=>h('p',null,p))),
+        h('div',{class:'tools'},h('button',{class:'btn',onclick:()=>{F.open=open?null:a.id;render()}},open?'Recolher':'Ler artigo'),
+          (mgr||a.autorId===m.id)&&h('button',{class:'btn',onclick:()=>articleForm(a)},'Editar')));
+    })):emptyCard('Nenhum artigo publicado.',mgr?'Publique o primeiro texto da liga.':null));
+}
+
+/* ---------- casca e estados ---------- */
+const VIEWS={inicio:viewInicio,membros:viewMembros,diretorias:viewDiretorias,eventos:viewEventos,projetos:viewProjetos,financeiro:viewFinanceiro,certificados:viewCertificados,artigos:viewArtigos};
+const route=()=>{const r=location.hash.slice(1);return VIEWS[r]?r:'inicio'};
+function headerEl(m){
+  return h('header',{class:'top'},h('div',{class:'wrap top-in'},
+    h('div',{class:'brand'},h('span',{class:'mark','aria-hidden':'true'}),h('div',null,h('strong',null,'Portal da Liga'),h('span',null,'Educação Financeira'))),
+    m&&h('div',{class:'who'},h('span',{class:'who-name'},m.nome),h('span',{class:'who-role'},roleLabel(m)))));
+}
+function tabsEl(){
+  const r=route();
+  return h('div',{class:'tabs'},h('div',{class:'wrap'},h('nav',{'aria-label':'Módulos'},ROUTES.map(([k,l])=>h('a',{href:'#'+k,'aria-current':k===r?'page':null},l)))));
+}
+function gateLink(){
+  return h('section',{class:'gate card'},h('h1',null,'Vincule seu acesso'),
+    h('p',{class:'muted'},`${R.myName?`Você entrou como ${R.myName}. `:''}Escolha seu nome na lista para usar o portal como membro. A Presidência confere os vínculos depois.`),
+    R.uid?pickLinkList():h('p',null,'Não foi possível identificar sua conta. Abra o portal pelo Claude, já conectado.'));
+}
+function render(){
+  const app=$('#app');
+  if(!R.db){
+    app.replaceChildren(headerEl(null),h('main',{class:'wrap main'},h('section',{class:'gate card'},h('h1',null,'Entre para acessar'),h('p',{class:'muted'},'O portal precisa de uma conta conectada. Abra o link pelo Claude, com sua conta, e peça ao responsável para liberar seu acesso se aparecer um aviso de permissão.'))));
+    return;
+  }
+  const ready=(R.loaded.members&&R.loaded.links)||R.slow;
+  if(!ready){app.replaceChildren(headerEl(null),h('main',{class:'wrap loading'},'Carregando o portal…'));return}
+  const m=me();
+  if(!m){app.replaceChildren(headerEl(null),h('main',{class:'wrap main'},gateLink()));return}
+  const slow=R.slow&&!(R.loaded.members&&R.loaded.links);
+  app.replaceChildren(headerEl(m),tabsEl(),h('main',{class:'wrap main'},
+    slow&&h('div',{class:'notice'},'Não consegui falar com o banco de dados ainda. O que aparece abaixo pode estar desatualizado.'),
+    VIEWS[route()](m)));
+  if(modalRefresh)modalRefresh();
+}
+let raf=0;const renderSoon=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;render()})};
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+
+async function refreshNames(){
+  const ids=S.links.map(l=>l.id);
+  if(!ids.length||!R.user)return;
+  try{
+    const ps=await R.user.profiles(ids);const next={};
+    for(const id of ids)next[id]=(ps[id]&&ps[id].name)||'';
+    if(JSON.stringify(next)!==JSON.stringify(R.names)){R.names=next;renderSoon()}
+  }catch(e){}
+}
+
+(async()=>{
+  render();
+  try{
+    if(!window.claude||!window.claude.use)throw 0;
+    [R.db,R.user,R.dl]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('downloads')]);
+  }catch(e){}
+  if(!R.db){render();return}
+  try{const v=await R.user.me();R.uid=v.id;R.myName=v.name||'';R.isOwner=!!v.isOwner;R.isEditor=!!v.canEdit}catch(e){}
+  setTimeout(()=>{R.slow=true;renderSoon()},10000);
+  for(const c of COLS){
+    col(c).onSnapshot(snap=>{
+      S[c]=snap.docs.map(d=>({id:d.id,...d.data()}));
+      if(!snap.metadata.fromCache)R.loaded[c]=true;
+      if(c==='links')refreshNames();
+      renderSoon();
+    },e=>{R.errors[c]=e&&e.code;R.loaded[c]=true;renderSoon()});
+  }
+})();
+</script>
+
+</body></html>
